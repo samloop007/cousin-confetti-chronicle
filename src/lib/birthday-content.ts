@@ -59,6 +59,5 @@ export const birthdayContent = {
     eyebrow: "With love, today and always",
     heading: "Here is to a year\nthat feels like you.",
     message: "Happy birthday, {name}. I hope the very best things find you.",
-    signature: "Your cousin",
   },
 } as const;

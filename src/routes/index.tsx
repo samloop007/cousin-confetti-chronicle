@@ -58,7 +58,7 @@ function Index() {
   };
 
   return (
-    <main className="keepsake" id="home">
+    <main className={surpriseOpen ? "keepsake is-party-popping" : "keepsake"} id="home">
       <header className="masthead">
         <a className="masthead-mark" href="#home" aria-label="Back to the beginning">
           A little keepsake

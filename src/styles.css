@@ -120,7 +120,7 @@ body { min-width: 320px; margin: 0; background: var(--paper); color: var(--ink);
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
 a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
 .keepsake { width: 100%; overflow: clip; background: var(--paper); }
 
 .masthead {
@@ -141,6 +141,8 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid 
   overflow: hidden; background: radial-gradient(ellipse at 80% 18%, rgb(167 82 119 / 25%), transparent 36%), linear-gradient(122deg, #251a2c 0%, #39243d 53%, #5c3049 100%); color: white;
 }
 .opening::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(23 16 28 / 72%), rgb(35 22 39 / 38%) 72%); content: ""; pointer-events: none; }
+.opening::after { position: absolute; z-index: 1; inset: 0; background-image: radial-gradient(circle, #f3c477 0 2px, transparent 3px), linear-gradient(45deg, transparent 42%, #edbdcc 43% 58%, transparent 59%), radial-gradient(circle, #f5e1bd 0 2px, transparent 3px), linear-gradient(135deg, transparent 42%, #ca7295 43% 58%, transparent 59%), radial-gradient(circle, #eab9cc 0 2px, transparent 3px), linear-gradient(45deg, transparent 42%, #f5e1bd 43% 58%, transparent 59%), radial-gradient(circle, #d783a3 0 2px, transparent 3px), linear-gradient(135deg, transparent 42%, #edbdcc 43% 58%, transparent 59%); background-position: 8% 62%, 19% 34%, 34% 72%, 47% 42%, 63% 67%, 76% 34%, 87% 68%, 96% 42%; background-repeat: no-repeat; background-size: 12px 12px, 10px 22px, 11px 11px, 10px 20px, 12px 12px, 10px 22px, 11px 11px, 10px 20px; content: ""; opacity: 0; pointer-events: none; visibility: hidden; }
+.keepsake.is-party-popping .opening::after { visibility: visible; animation: party-pop 1.4s cubic-bezier(.15, .75, .3, 1) both; }
 .opening-video { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18; mix-blend-mode: screen; filter: saturate(.72); pointer-events: none; }
 .opening-copy { position: relative; z-index: 2; max-width: 510px; padding: 16px 0 32px; animation: arrive 650ms 80ms ease-out both; }
 .eyebrow { margin: 0; color: var(--rose); font-size: .64rem; font-weight: 600; letter-spacing: .17em; line-height: 1.7; text-transform: uppercase; }
@@ -159,14 +161,14 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid 
 .opening-photo figcaption { display: flex; justify-content: space-between; padding: 13px 7px 2px; color: rgb(255 255 255 / 78%); font-size: .6rem; letter-spacing: .09em; text-transform: uppercase; }
 .opening-photo figcaption span:last-child { color: #efc4d0; }
 .birthday-decor { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
-.balloon-cluster { position: absolute; top: 125px; right: clamp(24px, 5vw, 82px); width: 170px; height: 180px; }
+.balloon-cluster { position: absolute; top: 125px; right: clamp(24px, 5vw, 82px); width: 170px; height: 180px; animation: balloon-float 4.8s ease-in-out infinite; }
 .balloon { position: absolute; width: 37px; height: 47px; border-radius: 48% 48% 45% 45%; box-shadow: inset -5px -5px 10px rgb(34 19 39 / 16%), 0 8px 18px rgb(15 8 19 / 18%); }
 .balloon::before { position: absolute; bottom: -5px; left: 50%; width: 7px; height: 7px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); content: ""; transform: translateX(-50%); }
 .balloon::after { position: absolute; top: 48px; left: 50%; width: 1px; height: 70px; border-left: 1px solid rgb(255 255 255 / 58%); content: ""; transform: rotate(4deg); transform-origin: top; }
 .balloon-rose { top: 18px; left: 19px; background: radial-gradient(ellipse at 29% 24%, rgb(255 255 255 / 75%) 0 5%, transparent 7%), linear-gradient(135deg, #f1bdca, #b85c83 78%); transform: rotate(-9deg); }
 .balloon-champagne { top: 43px; left: 68px; background: radial-gradient(ellipse at 29% 24%, rgb(255 255 255 / 75%) 0 5%, transparent 7%), linear-gradient(135deg, #f5e1bd, #c99c71 78%); transform: rotate(7deg); }
 .balloon-blush { top: 3px; left: 113px; background: radial-gradient(ellipse at 29% 24%, rgb(255 255 255 / 75%) 0 5%, transparent 7%), linear-gradient(135deg, #f5d6df, #d783a3 78%); transform: rotate(11deg); }
-.birthday-cake { position: absolute; right: 18%; bottom: 145px; width: 137px; height: 105px; filter: drop-shadow(0 10px 12px rgb(16 9 20 / 34%)); }
+.birthday-cake { position: absolute; right: 18%; bottom: 145px; width: 137px; height: 105px; filter: drop-shadow(0 10px 12px rgb(16 9 20 / 34%)); animation: cake-float 3.8s ease-in-out infinite; }
 .cake-layer { position: absolute; display: block; border: 1px solid rgb(255 255 255 / 34%); background: linear-gradient(110deg, #f7d7df, #eab9cc 65%, #d994b2); }
 .cake-layer-top { bottom: 42px; left: 24px; width: 88px; height: 27px; border-radius: 8px 8px 5px 5px; }
 .cake-layer-top::before, .cake-layer-bottom::before { position: absolute; top: 8px; right: 0; left: 0; height: 6px; background: rgb(255 250 239 / 90%); content: ""; }
@@ -174,7 +176,7 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid 
 .cake-layer-bottom { bottom: 8px; left: 5px; width: 128px; height: 39px; border-radius: 9px 9px 11px 11px; }
 .cake-layer-bottom::after { position: absolute; top: 19px; left: 30px; width: 7px; height: 7px; border-radius: 50%; background: #b94f78; box-shadow: 24px 0 #b94f78, 48px 0 #b94f78, 72px 0 #b94f78; content: ""; }
 .cake-candle { position: absolute; z-index: 1; bottom: 66px; width: 7px; height: 24px; border-radius: 2px; background: repeating-linear-gradient(45deg, #fff4d8 0 4px, #ca7295 4px 7px); }
-.cake-candle::before { position: absolute; top: -11px; left: 1px; width: 6px; height: 10px; border-radius: 70% 30% 55% 45%; background: linear-gradient(135deg, #fff3af, #ffae5d 72%); box-shadow: 0 0 10px rgb(255 202 116 / 76%); content: ""; transform: rotate(8deg); }
+.cake-candle::before { position: absolute; top: -11px; left: 1px; width: 6px; height: 10px; border-radius: 70% 30% 55% 45%; background: linear-gradient(135deg, #fff3af, #ffae5d 72%); box-shadow: 0 0 10px rgb(255 202 116 / 76%); content: ""; transform: rotate(8deg); animation: candle-flicker 850ms ease-in-out infinite alternate; transform-origin: 50% 100%; }
 .candle-one { left: 47px; }
 .candle-two { left: 65px; bottom: 70px; }
 .candle-three { left: 83px; }
@@ -194,8 +196,6 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid 
 .album-photo-button { display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: transparent; cursor: zoom-in; }
 .album-photo-button img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms cubic-bezier(.2,.7,.2,1), filter 300ms ease; }
 .album-photo-button:hover img, .album-photo-button:focus-visible img { filter: saturate(1.06); transform: scale(1.045); }
-.album-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; padding: 26px 12px 9px; background: linear-gradient(transparent, rgb(26 18 25 / 56%)); color: white; font-size: .54rem; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
-.album-photo figcaption span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .album-colophon { margin-top: 22px; color: #8e7d88; font-family: var(--font-editorial); font-size: .88rem; font-style: italic; text-align: right; }
 
 .letter-section { padding: clamp(82px, 10vw, 136px) 40px; background: radial-gradient(ellipse at 50% 0%, #f8e8ed, transparent 55%), var(--paper-shadow); }
@@ -244,6 +244,10 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid 
 .lightbox-caption span { padding-inline: 7px; color: #d18ca9; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @keyframes arrive { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@keyframes party-pop { 0% { opacity: 0; transform: scale(.82) translateY(8px); } 14% { opacity: .95; } 100% { opacity: 0; transform: scale(1.04) translateY(24px); } }
+@keyframes balloon-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -11px; } }
+@keyframes cake-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes candle-flicker { from { opacity: .86; transform: rotate(7deg) scale(.9); } to { opacity: 1; transform: rotate(-6deg) scale(1.08); } }
 @media (max-width: 1050px) {
   .opening { gap: 45px; padding-inline: 6vw; }
   .balloon-cluster { right: 18px; transform: scale(.85); transform-origin: top right; }
@@ -284,7 +288,6 @@ button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid 
   .album h2 { font-size: clamp(2.75rem, 12vw, 4rem); }
   .album-grid { gap: 10px; }
   .album-photo, .album-photo:nth-child(n) { grid-column: span 6; }
-  .album-photo figcaption { gap: 7px; font-size: .53rem; }
   .album-colophon { font-size: .8rem; }
   .balloon-cluster { top: 48%; right: 8px; transform: scale(.66); }
   .birthday-cake { right: 6%; bottom: 150px; transform: scale(.76); transform-origin: bottom right; }
