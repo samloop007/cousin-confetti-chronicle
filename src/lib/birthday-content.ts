@@ -3,7 +3,7 @@ export const birthdayContent = {
   introduction: "A little collection of the faces, moments, and memories that make today yours.",
   heroEyebrow: "A small keepsake, made with love",
   heroButton: "Open a little surprise",
-  heroByline: "A birthday letter, photographs, and films for you",
+  heroByline: "A birthday letter, photographs, and a little film for you",
   heroPhotoCaption: "A photograph to begin with",
   gallery: {
     eyebrow: "01 / The photo album",
@@ -12,14 +12,6 @@ export const birthdayContent = {
     description:
       "A collection of photographs, gathered here so you can take your time with each one.",
     closing: "The photographs, just as they were.",
-  },
-  video: {
-    eyebrow: "02 / Little scenes",
-    heading: "The day, in motion.",
-    description: "Five small films, whenever you feel like pressing play.",
-    caption: "From the birthday collection",
-    prompt: "Take a moment with this one.",
-    soundNote: "Sound is off until you choose to turn it on.",
   },
   letterHeading: {
     opening: "I hope today feels",

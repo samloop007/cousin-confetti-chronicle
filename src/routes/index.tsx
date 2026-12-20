@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A personal birthday keepsake filled with photographs, little films, and a letter.",
+          "A personal birthday keepsake filled with photographs, a little birthday film, and a letter.",
       },
       { property: "og:title", content: `Happy Birthday, ${birthdayContent.recipientName}` },
       {
@@ -36,8 +36,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [surpriseOpen, setSurpriseOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
-  const [activeVideo, setActiveVideo] = useState(0);
-  const [readyVideo, setReadyVideo] = useState(-1);
   const [galleryWidth, setGalleryWidth] = useState(0);
   const galleryRef = useRef<HTMLDivElement>(null);
   const name = birthdayContent.recipientName;
@@ -59,13 +57,6 @@ function Index() {
     });
   };
 
-  const changeVideo = (direction: -1 | 1) => {
-    setActiveVideo(
-      (current) =>
-        (current + direction + birthdayAssets.videos.length) % birthdayAssets.videos.length,
-    );
-  };
-
   return (
     <main className="keepsake" id="home">
       <header className="masthead">
@@ -74,12 +65,25 @@ function Index() {
         </a>
         <nav aria-label="Page sections">
           <a href="#photos">Photographs</a>
-          <a href="#films">Films</a>
           <a href="#letter">The letter</a>
+          <a href="#wishes">Wishes</a>
         </nav>
       </header>
 
       <section className="opening" aria-labelledby="birthday-title">
+        <video
+          className="opening-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={birthdayAssets.hero}
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src={birthdayAssets.backgroundVideo} type="video/mp4" />
+        </video>
         <div className="opening-copy">
           <p className="eyebrow">{birthdayContent.heroEyebrow}</p>
           <h1 id="birthday-title">
@@ -110,6 +114,21 @@ function Index() {
             <span>01</span>
           </figcaption>
         </figure>
+        <div className="birthday-decor" aria-hidden="true">
+          <div className="balloon-cluster">
+            <span className="balloon balloon-rose" />
+            <span className="balloon balloon-champagne" />
+            <span className="balloon balloon-blush" />
+          </div>
+          <div className="birthday-cake">
+            <span className="cake-candle candle-one" />
+            <span className="cake-candle candle-two" />
+            <span className="cake-candle candle-three" />
+            <span className="cake-layer cake-layer-top" />
+            <span className="cake-layer cake-layer-bottom" />
+            <span className="cake-plate" />
+          </div>
+        </div>
         <span className="opening-index" aria-hidden="true">
           A / 01
         </span>
@@ -167,91 +186,9 @@ function Index() {
         <p className="album-colophon">{birthdayContent.gallery.closing}</p>
       </section>
 
-      <section className="film-room" id="films" aria-labelledby="film-title">
-        <div className="film-room-content">
-          <div className="film-room-heading">
-            <div>
-              <p className="eyebrow">{birthdayContent.video.eyebrow}</p>
-              <h2 id="film-title">{birthdayContent.video.heading}</h2>
-            </div>
-            <p>{birthdayContent.video.description}</p>
-          </div>
-
-          <div className="film-stage" aria-roledescription="carousel" aria-label="Birthday films">
-            <div className="film-note" aria-live="off">
-              <span className="film-counter">
-                {String(activeVideo + 1).padStart(2, "0")}
-                <i>/</i>
-                {String(birthdayAssets.videos.length).padStart(2, "0")}
-              </span>
-              <h3>{birthdayContent.video.caption}</h3>
-              <p>{birthdayContent.video.prompt}</p>
-              <div className="film-controls">
-                <button
-                  className="film-arrow"
-                  type="button"
-                  aria-label="Previous film"
-                  onClick={() => changeVideo(-1)}
-                >
-                  <ChevronLeft size={19} strokeWidth={1.5} />
-                </button>
-                <div className="film-dots" aria-label="Choose a film">
-                  {birthdayAssets.videos.map((video, index) => (
-                    <button
-                      key={video.source}
-                      type="button"
-                      className={index === activeVideo ? "is-active" : ""}
-                      aria-label={`Show film ${index + 1}`}
-                      aria-pressed={index === activeVideo}
-                      onClick={() => setActiveVideo(index)}
-                    />
-                  ))}
-                </div>
-                <button
-                  className="film-arrow"
-                  type="button"
-                  aria-label="Next film"
-                  onClick={() => changeVideo(1)}
-                >
-                  <ChevronRight size={19} strokeWidth={1.5} />
-                </button>
-              </div>
-            </div>
-
-            <div
-              className="film-frame"
-              key={birthdayAssets.videos[activeVideo].source}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`Film ${activeVideo + 1} of ${birthdayAssets.videos.length}`}
-            >
-              <video
-                controls
-                playsInline
-                preload="none"
-                aria-label={`Birthday film ${activeVideo + 1} of ${birthdayAssets.videos.length}`}
-                onLoadedData={() => setReadyVideo(activeVideo)}
-              >
-                <source src={birthdayAssets.videos[activeVideo].source} type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-              {readyVideo !== activeVideo && (
-                <span className="film-loading" role="status">
-                  Press play when you are ready
-                </span>
-              )}
-              <span className="film-label">
-                Birthday film · {String(activeVideo + 1).padStart(2, "0")}
-              </span>
-            </div>
-          </div>
-          <p className="film-room-footnote">{birthdayContent.video.soundNote}</p>
-        </div>
-      </section>
-
       <section className="letter-section" id="letter" aria-labelledby="letter-title">
         <article className="letter-sheet">
-          <p className="eyebrow">03 / A few words for you</p>
+          <p className="eyebrow">02 / A few words for you</p>
           <p className="letter-greeting">Dear {name},</p>
           <h2 id="letter-title">
             {birthdayContent.letterHeading.opening}{" "}
@@ -269,7 +206,7 @@ function Index() {
 
       <section className="wishes-section" id="wishes" aria-labelledby="wishes-title">
         <div className="wishes-heading">
-          <p className="eyebrow">04 / For the year ahead</p>
+          <p className="eyebrow">03 / For the year ahead</p>
           <h2 id="wishes-title">{birthdayContent.wishesHeading}</h2>
           <p>{birthdayContent.wishesDescription}</p>
         </div>

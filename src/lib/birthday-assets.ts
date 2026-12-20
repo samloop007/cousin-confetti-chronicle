@@ -3,6 +3,7 @@ const mediaPath = (filename: string) =>
 
 export const birthdayAssets = {
   hero: mediaPath("WhatsApp Image 2026-12-20 at 4.08.19 AM.jpeg"),
+  backgroundVideo: mediaPath("WhatsApp Video 2026-12-20 at 4.19.31 AM.mp4"),
   photos: [
     { filename: "WhatsApp Image 2026-12-20 at 4.08.02 AM.jpeg", width: 720, height: 1280 },
     { filename: "WhatsApp Image 2026-12-20 at 4.08.04 AM.jpeg", width: 373, height: 466 },
@@ -24,11 +25,4 @@ export const birthdayAssets = {
     { filename: "WhatsApp Image 2026-12-20 at 4.08.15 AM.jpeg", width: 1024, height: 1536 },
     { filename: "WhatsApp Image 2026-12-20 at 4.08.20 AM.jpeg", width: 1024, height: 1536 },
   ].map((photo) => ({ ...photo, src: mediaPath(photo.filename) })),
-  videos: [
-    "WhatsApp Video 2026-12-20 at 4.19.31 AM.mp4",
-    "WhatsApp Video 2026-12-20 at 4.19.31 AM (1).mp4",
-    "WhatsApp Video 2026-12-20 at 4.19.31 AM (2).mp4",
-    "WhatsApp Video 2026-12-20 at 4.19.31 AM (3).mp4",
-    "WhatsApp Video 2026-12-20 at 4.19.31 AM (4).mp4",
-  ].map((filename) => ({ source: mediaPath(filename) })),
 };

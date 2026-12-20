@@ -15,9 +15,9 @@ introduction, letter, wishes, surprise message, and closing. The name is current
 `"Cousin"` until you have the recipient's name.
 
 The original photos and five videos are stored in [`public/birthday-media`](./public/birthday-media).
-The site uses one portrait, 19 gallery photos, and all five videos. Byte-identical duplicate photos
-were removed. Gallery images load as they approach the viewport, and videos wait for the visitor to
-press play so the page does not download or start clips in the background.
+The site uses one portrait, 19 gallery photos, and one muted, looping video as a translucent hero
+background. Byte-identical duplicate photos were removed. Gallery images load as they approach the
+viewport.
 
 ## Build with Lovable
 
