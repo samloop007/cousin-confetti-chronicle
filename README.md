@@ -8,6 +8,17 @@ Her name isn't given yet — make it easy to change later.
 
 This project was built with [Lovable](https://lovable.dev).
 
+## Personalize the birthday note
+
+Edit [`src/lib/birthday-content.ts`](./src/lib/birthday-content.ts) to change the recipient name,
+introduction, letter, wishes, surprise message, and closing. The name is currently set to
+`"Cousin"` until you have the recipient's name.
+
+The original photos and five videos are stored in [`public/birthday-media`](./public/birthday-media).
+The site uses one portrait, 19 gallery photos, and all five videos. Byte-identical duplicate photos
+were removed. Gallery images load as they approach the viewport, and videos wait for the visitor to
+press play so the page does not download or start clips in the background.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/814ad487-6c42-42d7-9a42-4795976fa3c0).
@@ -18,11 +29,11 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? Install [Bun](https://bun.sh/) and use the checked-in `bun.lock` file.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+git clone https://github.com/samloop007/cousin-confetti-chronicle.git
+cd cousin-confetti-chronicle
+bun install --frozen-lockfile
+bun run dev
 ```
